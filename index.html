@@ -1,1 +1,59 @@
-
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIFA 28 — مشروع لعبة كرة قدم</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(145deg,#07152b,#102e4d);color:#fff;min-height:100vh}
+header{padding:22px;text-align:center;background:#07101f;border-bottom:2px solid #25d6c5}
+h1{margin:0;color:#5fffea;font-size:clamp(28px,6vw,48px)}header p{margin:8px 0 0;color:#c5d9ea}
+main{max-width:900px;margin:auto;padding:20px}.panel{background:#ffffff12;border:1px solid #ffffff2a;border-radius:18px;padding:18px;margin:14px 0}
+h2{margin-top:0;color:#74e7df}.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select,button{width:100%;padding:14px;border-radius:12px;border:0;font-size:16px}
+select{background:#fff;color:#10233b}button{background:#12b8a6;color:#061c2b;font-weight:bold;cursor:pointer;margin-top:12px}
+button:hover{filter:brightness(1.1)}.score{display:flex;justify-content:center;align-items:center;gap:20px;font-size:30px;font-weight:bold;margin:18px 0}
+.pitch{height:230px;border:3px solid #d6fff3;border-radius:12px;background:repeating-linear-gradient(90deg,#147c54 0 12.5%,#16865a 12.5% 25%);position:relative;overflow:hidden}
+.pitch:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #d6fff3}
+.pitch:after{content:"";position:absolute;width:90px;height:90px;border:2px solid #d6fff3;border-radius:50%;left:calc(50% - 45px);top:calc(50% - 45px)}
+.ball{position:absolute;z-index:2;left:50%;top:50%;font-size:28px;transform:translate(-50%,-50%)}
+.status{text-align:center;color:#bcebe2;min-height:24px}.small{font-size:13px;color:#b9c9d9;line-height:1.7}
+@media(max-width:560px){.teams{grid-template-columns:1fr}.score{font-size:24px}}
+</style>
+</head>
+<body>
+<header><h1>FIFA 28</h1><p>مشروع تجريبي مستقل للعبة كرة قدم من المتصفح</p></header>
+<main>
+<section class="panel">
+<h2>اختيار المباراة</h2>
+<div class="teams">
+<label>الفريق الأول<select id="home"><option>ريال مدريد</option><option>برشلونة</option><option>مانشستر سيتي</option><option>ليفربول</option><option>منتخب عُمان</option><option>منتخب السعودية</option></select></label>
+<label>الفريق الثاني<select id="away"><option>برشلونة</option><option>ريال مدريد</option><option>مانشستر سيتي</option><option>ليفربول</option><option>منتخب السعودية</option><option>منتخب عُمان</option></select></label>
+</div>
+<button onclick="startMatch()">بدء المباراة</button>
+</section>
+<section class="panel">
+<h2>المباراة</h2>
+<div class="score"><span id="hname">ريال مدريد</span><span><b id="hs">0</b> - <b id="as">0</b></span><span id="aname">برشلونة</span></div>
+<div class="pitch"><div class="ball">⚽</div></div>
+<button onclick="shoot()">⚽ تسديد</button>
+<button onclick="pass()">↗ تمرير</button>
+<button onclick="resetMatch()" style="background:#d5e3f0">إعادة المباراة</button>
+<p class="status" id="status">اختر الفريقين ثم ابدأ المباراة.</p>
+</section>
+<section class="panel">
+<h2>عن المشروع</h2>
+<p class="small">هذه نسخة أولية بسيطة للتجربة، وليست لعبة FIFA رسمية ولا تحتوي حالياً على لعب جماعي أو فرق مرخصة أو اتصال بخوادم. يمكن تطويرها لاحقاً بإضافة حركة اللاعبين، التحكم، حسابات وحفظ النتائج.</p>
+</section>
+</main>
+<script>
+let h=0,a=0,turn=0;
+const $=id=>document.getElementById(id);
+function startMatch(){ $('hname').textContent=$('home').value;$('aname').textContent=$('away').value;h=0;a=0;turn=0;update();$('status').textContent='بدأت المباراة! اختر تمرير أو تسديد.'; }
+function update(){$('hs').textContent=h;$('as').textContent=a;}
+function shoot(){if(turn%2===0){if(Math.random()>.55){h++;$('status').textContent='هدف للفريق الأول! 🎉';}else $('status').textContent='التسديدة لم تدخل المرمى.';}else{if(Math.random()>.55){a++;$('status').textContent='هدف للفريق الثاني! 🎉';}else $('status').textContent='الحارس تصدى للتسديدة.';}turn++;update();}
+function pass(){turn++;$('status').textContent=turn%2===1?'تمرير ناجح للفريق الأول.':'تمرير ناجح للفريق الثاني.';}
+function resetMatch(){h=0;a=0;turn=0;update();$('status').textContent='تمت إعادة المباراة.';}
+</script>
+</body>
+</html>
